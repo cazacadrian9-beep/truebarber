@@ -70,11 +70,11 @@ export const translations = {
       closed: 'Închis'
     },
     services: [
-      { name: 'Frizură', description: 'Tunsoare', price: '350/400' },
-      { name: 'Barbă', description: 'Barbă', price: '200/250' },
+      { name: 'Frizură', description: 'Tunsoare', price: '400' },
+      { name: 'Barbă', description: 'Barbă', price: '250' },
       { name: 'COMPLEX', description: 'Serviciu complex', price: '500' },
       { name: 'Camuflare bărbii', description: 'Camuflaj barbă', price: '200/250' },
-      { name: 'Frizură copii', description: 'Tunsoare copii', price: '350' }
+      { name: 'Frizură copii', description: 'Tunsoare copii', price: '400' }
     ]
   },
   en: {
@@ -148,11 +148,11 @@ export const translations = {
       closed: 'Closed'
     },
     services: [
-      { name: 'Haircut', description: 'Haircut', price: '350/400' },
-      { name: 'Beard', description: 'Beard', price: '200/250' },
+      { name: 'Haircut', description: 'Haircut', price: '400' },
+      { name: 'Beard', description: 'Beard', price: '250' },
       { name: 'COMPLEX', description: 'Complex service', price: '500' },
       { name: 'Beard camouflage', description: 'Beard camouflage', price: '200/250' },
-      { name: 'Kids haircut', description: 'Kids haircut', price: '350' }
+      { name: 'Kids haircut', description: 'Kids haircut', price: '400' }
     ]
   },
   ru: {
@@ -226,11 +226,11 @@ export const translations = {
       closed: 'Закрыто'
     },
     services: [
-      { name: 'Стрижка', description: 'Стрижка', price: '350/400' },
-      { name: 'Борода', description: 'Борода', price: '200/250' },
+      { name: 'Стрижка', description: 'Стрижка', price: '400' },
+      { name: 'Борода', description: 'Борода', price: '250' },
       { name: 'КОМПЛЕКС', description: 'Комплексная услуга', price: '500' },
       { name: 'Камуфляж бороды', description: 'Камуфляж бороды', price: '200/250' },
-      { name: 'Стрижка для детей', description: 'Стрижка для детей', price: '350' }
+      { name: 'Стрижка для детей', description: 'Стрижка для детей', price: '400' }
     ]
   }
 }
