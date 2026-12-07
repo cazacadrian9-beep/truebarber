@@ -1,114 +1,117 @@
-import { Calendar, Star } from "lucide-react";
-import logoBarber from "../assets/logoBarber.jpg";
+import heroBarbers from "../assets/hero-barbers.png";
+import founder from "../assets/founder.png";
+import founderDenis from "../assets/founderDenis.webp";
 import { useLanguage } from "../contexts/LanguageContext";
-
-const BOOKING_URL = "https://n1380884.alteg.io";
+import { BookButton } from "./BookButton";
 
 export function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section
-      className="min-h-screen flex flex-col justify-center container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10 pt-20 sm:pt-24 md:pt-28"
-      style={{ overflow: "visible" }}
-    >
+    <header className="section-screen relative flex h-[100svh] max-h-[100svh] flex-col overflow-hidden bg-black pt-[4.25rem] text-white lg:h-auto lg:max-h-none lg:pt-24">
       <div
-        className="max-w-5xl mx-auto w-full"
-        style={{ overflow: "visible" }}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-[14%] z-0 select-none overflow-hidden px-2 lg:top-[12%] lg:px-0"
       >
-        {/* Logo and Description */}
-        <div
-          className="text-center mb-6 sm:mb-7 md:mb-8"
-          style={{ overflow: "visible" }}
-        >
-          <div className="mb-4 sm:mb-5 md:mb-6 flex justify-center animate-fade-in">
-            <img
-              src={logoBarber}
-              alt="True Men Barber Logo"
-              draggable="false"
-              className="w-52 h-52 sm:w-36 sm:h-36 md:w-40 md:h-40 lg:w-48 lg:h-48 xl:w-56 xl:h-56 rounded-full object-cover border-4 border-[#6F3417] select-none"
-            />
-          </div>
-          <h1 className="text-6xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light mb-3 sm:mb-4 md:mb-5 tracking-tight px-4">
-            {t.hero.title}
-          </h1>
-          <p className="text-xl sm:text-xl md:text-2xl lg:text-3xl text-gray-300 mb-2 sm:mb-3 md:mb-4 font-light px-4">
-            {t.hero.subtitle}
-          </p>
-          <p className="text-lg sm:text-lg md:text-xl lg:text-2xl text-gray-400 mb-4 sm:mb-5 md:mb-6 font-light px-4">
-            {t.hero.subtitle2}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-white text-black px-10 sm:px-8 md:px-10 py-5 sm:py-4 md:py-5 text-lg sm:text-base md:text-lg lg:text-xl font-medium hover:bg-[#6F3417] hover:text-white transition-all duration-300 inline-flex items-center justify-center gap-2 rounded-xl"
-            >
-              <Calendar className="w-6 h-6 sm:w-5 sm:h-5" />
-              {t.hero.bookButton}
-            </a>
-            <a
-              href="#prices"
-              className="w-full sm:w-auto border-2 border-[#6F3417] px-10 sm:px-8 md:px-10 py-5 sm:py-4 md:py-5 text-lg sm:text-base md:text-lg lg:text-xl font-medium hover:bg-[#6F3417] hover:text-white transition-all duration-300 rounded-xl"
-            >
-              {t.hero.pricesButton}
-            </a>
-          </div>
-        </div>
+        {/* Mobile: stacked so it fits + clearly white */}
+        <p className="text-center font-display text-[22vw] font-semibold uppercase leading-[0.85] tracking-[-0.04em] text-white/55 lg:hidden">
+          <span className="block">TRUE</span>
+          <span className="block">MEN</span>
+        </p>
+        {/* Desktop: one line, softer */}
+        <p className="hidden whitespace-nowrap text-center font-display text-[18vw] font-semibold leading-none tracking-[-0.04em] text-white/[0.14] lg:block">
+          TRUE MEN
+        </p>
+      </div>
 
-        {/* Info Cards - 3 equal boxes */}
-        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 md:gap-6 px-4">
-          {/* Working Hours */}
-          <div className="relative bg-black/60 backdrop-blur-md rounded-lg sm:rounded-3xl p-2 sm:p-5 md:p-6 text-center shadow-lg">
-            <div className="corner-border-top-left"></div>
-            <div className="corner-border-top-right"></div>
-            <div className="corner-border-bottom-left"></div>
-            <div className="corner-border-bottom-right"></div>
-            <p className="text-gray-400 mb-1 sm:mb-3 text-[9px] sm:text-sm font-light">
-              {t.info.working}
-            </p>
-            <p className="text-sm sm:text-2xl md:text-3xl font-light text-white">
-              {t.info.hours}
-            </p>
-          </div>
+      {/* —— Mobile: big photo + right-side CTA —— */}
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-3 pb-4 pt-1 lg:hidden">
+        <div className="relative mx-auto flex min-h-0 w-full max-w-md flex-1 items-end justify-center">
+          <img
+            src={heroBarbers}
+            alt="Adrian and Denis — True Men Barber"
+            draggable="false"
+            className="h-full w-full object-contain object-bottom"
+          />
 
-          {/* Free Softdrink */}
-          <div className="relative bg-black/60 backdrop-blur-md rounded-lg sm:rounded-3xl p-2 sm:p-5 md:p-6 text-center shadow-lg">
-            <div className="corner-border-top-left"></div>
-            <div className="corner-border-top-right"></div>
-            <div className="corner-border-bottom-left"></div>
-            <div className="corner-border-bottom-right"></div>
-            <p className="text-gray-400 mb-1 sm:mb-3 text-[9px] sm:text-sm font-light">
-              {t.info.free}
+          {/* Right thumb zone */}
+          <div className="absolute bottom-3 right-1 z-10 flex flex-col items-end gap-3">
+            <p className="max-w-[5.5rem] text-right font-display text-[11px] font-semibold uppercase leading-[1.15] tracking-[0.06em] text-white/70">
+              {t.hero.line1}
+              <br />
+              {t.hero.line2}
             </p>
-            <p className="text-xs sm:text-xl md:text-2xl font-light text-white">
-              {t.info.softdrink}
-            </p>
-          </div>
-
-          {/* Rating */}
-          <div className="relative bg-black/60 backdrop-blur-md rounded-lg sm:rounded-3xl p-2 sm:p-5 md:p-6 text-center shadow-lg">
-            <div className="corner-border-top-left"></div>
-            <div className="corner-border-top-right"></div>
-            <div className="corner-border-bottom-left"></div>
-            <div className="corner-border-bottom-right"></div>
-            <p className="text-gray-400 mb-1 sm:mb-3 text-[9px] sm:text-sm font-light">
-              {t.info.rating}
-            </p>
-            <div className="flex items-center justify-center gap-1">
-              <Star className="w-2.5 h-2.5 sm:w-5 sm:h-5 fill-[#6F3417] text-[#6F3417]" />
-              <span className="text-sm sm:text-2xl md:text-3xl font-light text-white">
-                5.0
-              </span>
-              <span className="text-gray-500 text-[10px] sm:text-base">
-                (38)
-              </span>
-            </div>
+            <BookButton label={t.hero.bookButton} />
           </div>
         </div>
       </div>
-    </section>
+
+      {/* Desktop: vertical edge label */}
+      <p
+        aria-hidden
+        className="pointer-events-none absolute left-3 top-1/2 z-20 hidden origin-center -translate-y-1/2 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.32em] text-white/40 lg:block xl:left-5"
+        style={{ writingMode: "vertical-rl", transform: "translateY(-50%) rotate(180deg)" }}
+      >
+        Chișinău · {t.hero.tagline}
+      </p>
+
+      {/* —— Desktop —— */}
+      <div className="relative z-10 mx-auto hidden min-h-[calc(100svh-6rem)] w-full max-w-[1600px] flex-col px-6 pb-20 pt-8 sm:px-10 lg:flex lg:px-14 xl:px-20">
+        <div className="grid flex-1 grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)_minmax(0,0.55fr)] lg:gap-14 xl:gap-16">
+          <div className="flex flex-col self-center pl-6 xl:pl-8">
+            <h1 className="font-display text-[clamp(3.5rem,6.5vw,6.5rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
+              <span className="block whitespace-nowrap">{t.hero.line1}</span>
+              <span className="mt-4 block whitespace-nowrap sm:mt-5">
+                {t.hero.line2}
+              </span>
+            </h1>
+
+            <p className="mt-12 max-w-[18rem] text-[15px] font-normal leading-[1.7] text-white/45">
+              {t.hero.subtitle}
+            </p>
+
+            <BookButton label={t.hero.bookButton} className="mt-14" />
+          </div>
+
+          <div>
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-lg overflow-hidden rounded-[2.5rem] lg:max-h-[75vh] lg:max-w-none lg:rounded-[3rem]">
+              <img
+                src={heroBarbers}
+                alt="Adrian and Denis — True Men Barber, Chișinău"
+                draggable="false"
+                className="h-full w-full object-cover object-[center_18%]"
+              />
+            </div>
+          </div>
+
+          <div className="hidden h-full flex-col justify-end py-4 lg:flex">
+            <div className="flex gap-3">
+              <img
+                src={founder}
+                alt="Adrian"
+                className="h-28 w-20 object-cover grayscale"
+              />
+              <img
+                src={founderDenis}
+                alt="Denis"
+                className="h-28 w-20 object-cover object-[50%_10%] grayscale"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 flex items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-white/25">
+            Strada Ivan Zaikin 74
+          </p>
+          <a
+            href="#prices"
+            className="text-[11px] uppercase tracking-[0.24em] text-white/40 transition-colors hover:text-white"
+          >
+            {t.hero.pricesButton}
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }
-

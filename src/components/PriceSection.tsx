@@ -1,96 +1,106 @@
-import { useEffect, useState } from "react";
-import { Calendar } from "lucide-react";
+import { useMemo, useState } from "react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useScrollAnimation } from "../hooks/useScrollAnimation";
-import { BOOKING_URL } from "../constants";
+import { BookButton } from "./BookButton";
+
+type Category = "all" | "cut" | "beard" | "complex";
 
 export function PriceSection() {
-  const titleRef = useScrollAnimation();
-  const servicesRef = useScrollAnimation();
   const { t } = useLanguage();
-  const [priceVisible, setPriceVisible] = useState<number[]>([]);
+  const [active, setActive] = useState<Category>("all");
 
-  useEffect(() => {
-    if (servicesRef.isVisible) {
-      t.services.forEach((_, index) => {
-        setTimeout(() => {
-          setPriceVisible((prev) => [...prev, index]);
-        }, index * 150);
-      });
-    }
-  }, [servicesRef.isVisible, t.services]);
+  const categories: Category[] = ["all", "cut", "beard", "complex"];
+
+  const filtered = useMemo(
+    () =>
+      active === "all"
+        ? t.services
+        : t.services.filter((s) => s.category === active),
+    [active, t.services]
+  );
 
   return (
     <section
       id="prices"
-      className="min-h-screen flex flex-col justify-center container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 border-t border-[#6F3417]"
+      className="section-screen flex flex-col justify-center overflow-hidden bg-black py-4 sm:py-20"
     >
-      <div className="max-w-5xl mx-auto">
-        <h2
-          ref={titleRef.ref}
-          className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light mb-12 sm:mb-16 text-center px-4 transition-all duration-1000 ${
-            titleRef.isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-10"
-          }`}
-        >
-          {t.prices.title}
-        </h2>
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center px-4 sm:px-10 lg:px-14 xl:px-20">
+        <div className="mb-3 text-center sm:mb-10">
+          <div className="mb-2 hidden items-center justify-between text-[10px] uppercase tracking-[0.22em] text-white/30 sm:mb-4 sm:flex sm:text-[11px]">
+            <span>True Men · Chișinău</span>
+            <span>Ivan Zaikin 74</span>
+          </div>
+          <h2 className="font-display text-[clamp(2.5rem,14vw,8rem)] font-bold uppercase leading-[0.85] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1.5px_white] sm:[-webkit-text-stroke:2px_white]">
+            {t.prices.title}
+          </h2>
+          <p className="mt-2 hidden text-[10px] uppercase tracking-[0.4em] text-white/40 sm:mt-5 sm:block sm:text-xs sm:tracking-[0.5em]">
+            {t.prices.hint}
+          </p>
+        </div>
 
         <div
-          ref={servicesRef.ref}
-          className={`mb-12 sm:mb-16 transition-all duration-1000 delay-200 ${
-            servicesRef.isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-10"
-          }`}
+          role="tablist"
+          aria-label={t.prices.services}
+          className="mb-3 flex justify-center sm:mb-10"
         >
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-light mb-8 sm:mb-12 text-gray-400 px-4">
-            {t.prices.services}
-          </h3>
-          <div className="space-y-6 sm:space-y-8 px-4">
-            {t.services.map((service, index) => (
-              <div
-                key={index}
-                className="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4 sm:gap-6 border-b border-[#6F3417] pb-4 sm:pb-6"
-              >
-                <div className="flex-1">
-                  <h4 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light break-words">
-                    {service.name}
-                  </h4>
-                </div>
-                <div className="text-left sm:text-right flex-shrink-0">
-                  <span
-                    className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light transition-all duration-500 ${
-                      priceVisible.includes(index)
-                        ? "text-white opacity-100 scale-100"
-                        : "text-[#6F3417] opacity-50 scale-95"
-                    }`}
-                  >
-                    {service.price}
-                  </span>
-                  <span className="text-gray-500 ml-2 text-base sm:text-lg">
-                    L
-                  </span>
-                </div>
-              </div>
-            ))}
+          <div className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-white/15 bg-white/[0.03] p-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-1 sm:p-1.5 [&::-webkit-scrollbar]:hidden">
+            {categories.map((id) => {
+              const selected = active === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActive(id)}
+                  className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.12em] transition-all duration-300 sm:px-6 sm:py-2.5 sm:text-[11px] ${
+                    selected
+                      ? "bg-white text-black"
+                      : "text-white/45 hover:text-white"
+                  }`}
+                >
+                  {t.prices.categories[id]}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="text-center mt-12 sm:mt-16 px-4">
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white text-black px-8 sm:px-12 py-4 sm:py-6 text-lg sm:text-xl md:text-2xl font-medium hover:bg-[#6F3417] hover:text-white transition-all duration-300 inline-flex items-center gap-3 rounded-xl"
-          >
-            <Calendar className="w-5 h-5 sm:w-6 sm:h-6" />
-            {t.prices.bookButton}
-          </a>
+        <div
+          key={active}
+          className="grid animate-[fadeIn_0.35s_ease] grid-cols-1 gap-x-16 border-t border-white/15 md:grid-cols-2 xl:gap-x-24"
+        >
+          {filtered.map((service) => (
+            <article
+              key={`${active}-${service.name}`}
+              className="group flex items-center justify-between gap-4 border-b border-white/12 py-2.5 sm:gap-6 sm:py-7"
+            >
+              <div className="min-w-0">
+                <h3 className="font-display text-[clamp(1.15rem,5vw,2.5rem)] font-semibold uppercase leading-none tracking-[-0.02em] text-transparent transition-colors duration-300 [-webkit-text-stroke:1px_rgba(255,255,255,0.85)] group-hover:text-white group-hover:[-webkit-text-stroke:0]">
+                  {service.name}
+                </h3>
+                <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-white/35 sm:mt-2 sm:text-[11px]">
+                  {service.description}
+                </p>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="font-display text-[clamp(1.1rem,4vw,2rem)] font-semibold leading-none tracking-[-0.02em] text-white">
+                  {service.price}
+                </p>
+                <p className="mt-0.5 text-[8px] uppercase tracking-[0.18em] text-white/30 sm:mt-1.5 sm:text-[9px]">
+                  MDL
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/12 pt-4 sm:mt-10 sm:flex-row sm:gap-5 sm:pt-8">
+          <p className="hidden text-[10px] uppercase tracking-[0.2em] text-white/30 sm:block sm:text-[11px]">
+            {t.info.hours} · {t.info.softdrink}
+          </p>
+          <BookButton label={t.prices.bookButton} />
         </div>
       </div>
     </section>
   );
 }
-

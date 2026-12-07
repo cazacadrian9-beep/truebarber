@@ -11,16 +11,18 @@ import { Footer } from "./components/Footer";
 
 function App() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden max-w-full">
+    <div className="scroll-snap-y max-w-full bg-black text-white">
       <CookieBanner />
       <BookingPopup />
       <Navigation />
-      <HeroSection />
-      <AboutSection />
-      <PriceSection />
-      <WorksSection />
-      <MapSection />
-      <ReviewsSection />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <PriceSection />
+        <WorksSection />
+        <ReviewsSection />
+        <MapSection />
+      </main>
       <Footer />
     </div>
   );

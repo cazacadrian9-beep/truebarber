@@ -1,96 +1,88 @@
-import { useState, useEffect } from 'react'
-import { X, Calendar } from 'lucide-react'
-import { useLanguage } from '../contexts/LanguageContext'
-
-const BOOKING_URL = 'https://n1380884.alteg.io'
+import { useState, useEffect } from "react";
+import { X } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
+import { BookButton } from "./BookButton";
 
 export function BookingPopup() {
-  const [show, setShow] = useState(false)
-  const { t, language } = useLanguage()
+  const [show, setShow] = useState(false);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
-    const lastShown = localStorage.getItem('lastBookingPopup')
-    const now = Date.now()
-    const threeMinutes = 3 * 60 * 1000
+    const lastShown = localStorage.getItem("lastBookingPopup");
+    const now = Date.now();
+    const threeMinutes = 3 * 60 * 1000;
 
     const checkPopup = () => {
-      const lastShownTime = lastShown ? parseInt(lastShown) : 0
+      const lastShownTime = lastShown ? parseInt(lastShown) : 0;
       if (!lastShown || now - lastShownTime > threeMinutes) {
-        setShow(true)
-        localStorage.setItem('lastBookingPopup', now.toString())
+        setShow(true);
+        localStorage.setItem("lastBookingPopup", now.toString());
       }
-    }
+    };
 
-    // Проверяем сразу и затем каждые 3 минуты
-    checkPopup()
+    checkPopup();
     const interval = setInterval(() => {
-      const currentTime = Date.now()
-      const lastShownTime = localStorage.getItem('lastBookingPopup')
-      if (!lastShownTime || currentTime - parseInt(lastShownTime) > threeMinutes) {
-        setShow(true)
-        localStorage.setItem('lastBookingPopup', currentTime.toString())
+      const currentTime = Date.now();
+      const lastShownTime = localStorage.getItem("lastBookingPopup");
+      if (
+        !lastShownTime ||
+        currentTime - parseInt(lastShownTime) > threeMinutes
+      ) {
+        setShow(true);
+        localStorage.setItem("lastBookingPopup", currentTime.toString());
       }
-    }, threeMinutes)
+    }, threeMinutes);
 
-    return () => clearInterval(interval)
-  }, [])
+    return () => clearInterval(interval);
+  }, []);
 
-  const handleClose = () => {
-    setShow(false)
-  }
-
-  if (!show) return null
+  if (!show) return null;
 
   const texts = {
     ro: {
-      title: 'Rezervă o tunsoare',
-      subtitle: 'Nu rata ocazia de a arăta perfect!'
+      title: "Rezervă o tunsoare",
+      subtitle: "Nu rata ocazia de a arăta perfect!",
     },
     en: {
-      title: 'Book a haircut',
-      subtitle: 'Don\'t miss the chance to look perfect!'
+      title: "Book a haircut",
+      subtitle: "Don't miss the chance to look perfect!",
     },
     ru: {
-      title: 'Записаться на стрижку',
-      subtitle: 'Не упустите возможность выглядеть идеально!'
-    }
-  }
+      title: "Записаться на стрижку",
+      subtitle: "Не упустите возможность выглядеть идеально!",
+    },
+  };
 
-  const text = texts[language]
+  const text = texts[language];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black bg-opacity-90 backdrop-blur-sm">
-      <div className="bg-black border-4 border-[#6F3417] rounded-2xl p-6 sm:p-8 md:p-12 max-w-lg w-full relative animate-fade-in shadow-2xl">
+    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6">
+      <div className="relative w-full max-w-md animate-fade-in rounded-[2.5rem] bg-[#141414] p-7 shadow-dock sm:p-10">
         <button
-          onClick={handleClose}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-400 hover:text-white transition-colors"
+          type="button"
+          aria-label="Close"
+          onClick={() => setShow(false)}
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
         >
-          <X className="w-6 h-6 sm:w-7 sm:h-7" />
+          <X className="h-5 w-5" />
         </button>
-        
+
         <div className="text-center">
-          <div className="mb-6 sm:mb-8">
-            <Calendar className="w-16 h-16 sm:w-20 sm:h-20 mx-auto text-[#6F3417] mb-4 sm:mb-6" />
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-light mb-3 sm:mb-4 text-white px-2">
-              {text.title}
-            </h3>
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-6 sm:mb-8 px-2">
-              {text.subtitle}
-            </p>
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-brand">
+            True Men Barber
+          </p>
+          <h3 className="mb-3 font-display text-4xl font-semibold uppercase tracking-[-0.02em] text-white sm:text-5xl">
+            {text.title}
+          </h3>
+          <p className="mb-8 text-base text-white/55 sm:text-lg">
+            {text.subtitle}
+          </p>
+
+          <div onClick={() => setShow(false)}>
+            <BookButton label={t.prices.bookButton} fullWidth className="justify-between" />
           </div>
-          
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleClose}
-            className="block w-full bg-white text-black px-6 sm:px-8 py-4 sm:py-6 text-lg sm:text-xl md:text-2xl font-medium hover:bg-[#6F3417] hover:text-white transition-all duration-300 rounded-xl"
-          >
-            {t.prices.bookButton}
-          </a>
         </div>
       </div>
     </div>
-  )
+  );
 }
-

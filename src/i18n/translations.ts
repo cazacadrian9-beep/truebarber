@@ -5,11 +5,22 @@ export const translations = {
     },
     hero: {
       title: 'True Men Barber',
-      subtitle: 'Nu uita să te pui în ordine',
+      line1: 'FII',
+      accent: '',
+      line2: 'ÎN FORMĂ',
+      brand: 'TRUE MEN',
+      tagline: 'Experiență premium de barber',
+      subtitle: 'Stilul începe de la cap',
       subtitle2: 'ce poate fi mai stilat decât un aspect îngrijit?',
-      bookButton: 'rezervă o tunsoare',
+      bookButton: 'Book now',
       pricesButton: 'Află prețurile',
-      logoText: 'Ai ales deja tunsura?'
+      logoText: 'Ai ales deja tunsura?',
+      welcome: 'Bine ai venit',
+      tabs: {
+        services: 'Servicii',
+        barbers: 'Barbieri',
+        gallery: 'Galerie',
+      },
     },
     info: {
       working: 'Lucrăm',
@@ -37,9 +48,16 @@ export const translations = {
       schedule: 'Program de lucru'
     },
     prices: {
-      title: 'LISTA DE PREȚURI',
+      title: 'PRICES',
       services: 'Tunsori și Servicii',
-      bookButton: 'rezervă o tunsoare'
+      hint: 'Întreabă despre oferte custom.',
+      bookButton: 'rezervă o tunsoare',
+      categories: {
+        all: 'Toate',
+        cut: 'Tunsoare',
+        beard: 'Barbă',
+        complex: 'Complex',
+      },
     },
     map: {
       title: 'CUM NE GĂSEȘTI',
@@ -49,7 +67,8 @@ export const translations = {
     },
     reviews: {
       title: 'RECENZII',
-      reviews: 'recenzii'
+      reviews: 'recenzii',
+      allOnGoogle: 'Toate pe Google'
     },
     works: {
       title: 'LUCRĂRILE NOASTRE',
@@ -57,7 +76,20 @@ export const translations = {
       instagramLink: 'Vezi profilul nostru'
     },
     footer: {
-      copyright: '© 2025 True Men Barber'
+      copyright: '© 2025 True Men Barber',
+      tagline: 'Barbershop premium în Chișinău — stil, precizie și atmosferă.',
+      navigate: 'Navigare',
+      legal: 'Legal',
+      contact: 'Contact',
+      privacy: 'Politica de confidențialitate',
+      cookies: 'Cookie-uri',
+      booking: 'Unde se face rezervarea',
+      privacyText:
+        'True Men Barber prelucrează datele pe care le furnizați voluntar (nume, telefon, preferințe de programare) doar pentru a confirma și gestiona vizitele.\n\nNu vindem date personale terților. Formularele de rezervare sunt procesate prin platforma Alteg.io. Pentru solicitări legate de datele dvs., contactați-ne la 0690 19 141.',
+      cookiesText:
+        'Folosim cookie-uri esențiale pentru a reține limba selectată și consimțământul privind cookie-urile.\n\nAcestea ajută site-ul să funcționeze corect și să-ți ofere o experiență consistentă. Nu folosim cookie-uri de publicitate. Poți șterge cookie-urile din setările browserului oricând.',
+      bookingText:
+        'Înregistrarea online se face pe platforma Alteg.io (n1380884.alteg.io).\n\nAcolo alegi serviciul, barberul și ora. Confirmarea și reminder-ele sunt gestionate de Alteg. Poți rezerva și sunând la 0690 19 141.',
     },
     schedule: {
       monday: 'Luni',
@@ -70,11 +102,11 @@ export const translations = {
       closed: 'Închis'
     },
     services: [
-      { name: 'Frizură', description: 'Tunsoare', price: '400' },
-      { name: 'Barbă', description: 'Barbă', price: '250' },
-      { name: 'COMPLEX', description: 'Serviciu complex', price: '550' },
-      { name: 'Camuflare bărbii', description: 'Camuflaj barbă', price: '200/250' },
-      { name: 'Frizură copii', description: 'Tunsoare copii', price: '400' }
+      { name: 'Frizură', description: 'Tunsoare clasică', price: '400', category: 'cut' },
+      { name: 'Barbă', description: 'Modelare și îngrijire', price: '250', category: 'beard' },
+      { name: 'COMPLEX', description: 'Tunsoare + barbă', price: '550', category: 'complex' },
+      { name: 'Camuflare', description: 'Camuflaj barbă', price: '200/250', category: 'beard' },
+      { name: 'Kids', description: 'Tunsoare copii', price: '400', category: 'cut' }
     ]
   },
   en: {
@@ -83,11 +115,22 @@ export const translations = {
     },
     hero: {
       title: 'True Men Barber',
-      subtitle: "Don't forget to put yourself in order",
+      line1: 'BE',
+      accent: '',
+      line2: 'IN SHAPE',
+      brand: 'TRUE MEN',
+      tagline: 'Premium barber experience',
+      subtitle: 'Style starts from the head',
       subtitle2: 'what could be more stylish than a well-groomed look?',
-      bookButton: 'book a haircut',
+      bookButton: 'Book now',
       pricesButton: 'View prices',
-      logoText: 'Already chose a haircut?'
+      logoText: 'Already chose a haircut?',
+      welcome: 'Welcome',
+      tabs: {
+        services: 'Services',
+        barbers: 'Barbers',
+        gallery: 'Gallery',
+      },
     },
     info: {
       working: 'Working',
@@ -115,9 +158,16 @@ export const translations = {
       schedule: 'Working hours'
     },
     prices: {
-      title: 'PRICE LIST',
+      title: 'PRICES',
       services: 'Haircuts and Services',
-      bookButton: 'book a haircut'
+      hint: 'Ask for custom deals.',
+      bookButton: 'book a haircut',
+      categories: {
+        all: 'All',
+        cut: 'Haircut',
+        beard: 'Beard',
+        complex: 'Complex',
+      },
     },
     map: {
       title: 'HOW TO FIND US',
@@ -127,7 +177,8 @@ export const translations = {
     },
     reviews: {
       title: 'REVIEWS',
-      reviews: 'reviews'
+      reviews: 'reviews',
+      allOnGoogle: 'All on Google'
     },
     works: {
       title: 'OUR WORKS',
@@ -135,7 +186,20 @@ export const translations = {
       instagramLink: 'View our profile'
     },
     footer: {
-      copyright: '© 2025 True Men Barber'
+      copyright: '© 2025 True Men Barber',
+      tagline: 'Premium barbershop in Chișinău — style, precision and atmosphere.',
+      navigate: 'Navigate',
+      legal: 'Legal',
+      contact: 'Contact',
+      privacy: 'Privacy policy',
+      cookies: 'Cookies',
+      booking: 'Where booking happens',
+      privacyText:
+        'True Men Barber processes data you provide voluntarily (name, phone, appointment preferences) only to confirm and manage visits.\n\nWe do not sell personal data. Online booking forms are handled by Alteg.io. For data requests, call 0690 19 141.',
+      cookiesText:
+        'We use essential cookies to remember your language choice and cookie consent.\n\nThey keep the site working correctly and give you a consistent experience. We do not use advertising cookies. You can clear cookies in your browser settings anytime.',
+      bookingText:
+        'Online booking runs on Alteg.io (n1380884.alteg.io).\n\nThere you pick the service, barber and time. Confirmations and reminders are handled by Alteg. You can also book by calling 0690 19 141.',
     },
     schedule: {
       monday: 'Monday',
@@ -148,11 +212,11 @@ export const translations = {
       closed: 'Closed'
     },
     services: [
-      { name: 'Haircut', description: 'Haircut', price: '400' },
-      { name: 'Beard', description: 'Beard', price: '250' },
-      { name: 'COMPLEX', description: 'Complex service', price: '550' },
-      { name: 'Beard camouflage', description: 'Beard camouflage', price: '200/250' },
-      { name: 'Kids haircut', description: 'Kids haircut', price: '400' }
+      { name: 'Haircut', description: 'Classic cut', price: '400', category: 'cut' },
+      { name: 'Beard', description: 'Shape and care', price: '250', category: 'beard' },
+      { name: 'COMPLEX', description: 'Haircut + beard', price: '550', category: 'complex' },
+      { name: 'Camouflage', description: 'Beard camouflage', price: '200/250', category: 'beard' },
+      { name: 'Kids', description: 'Kids haircut', price: '400', category: 'cut' }
     ]
   },
   ru: {
@@ -161,11 +225,22 @@ export const translations = {
     },
     hero: {
       title: 'True Men Barber',
-      subtitle: 'Не забывай привести себя в порядок',
+      line1: 'БУДЬ',
+      accent: '',
+      line2: 'В ФОРМЕ',
+      brand: 'TRUE MEN',
+      tagline: 'Премиальный барбершоп',
+      subtitle: 'Стиль начинается с головы',
       subtitle2: 'что может быть стильнее ухоженного вида?',
-      bookButton: 'записаться на стрижку',
+      bookButton: 'Book now',
       pricesButton: 'Узнать цены',
-      logoText: 'Уже выбрал стрижку?'
+      logoText: 'Уже выбрал стрижку?',
+      welcome: 'Добро пожаловать',
+      tabs: {
+        services: 'Услуги',
+        barbers: 'Барберы',
+        gallery: 'Галерея',
+      },
     },
     info: {
       working: 'Работаем',
@@ -193,9 +268,16 @@ export const translations = {
       schedule: 'Часы работы'
     },
     prices: {
-      title: 'ПРАЙС-ЛИСТ',
+      title: 'PRICES',
       services: 'Стрижки и Услуги',
-      bookButton: 'записаться на стрижку'
+      hint: 'Спроси про индивидуальные условия.',
+      bookButton: 'записаться на стрижку',
+      categories: {
+        all: 'Все',
+        cut: 'Стрижка',
+        beard: 'Борода',
+        complex: 'Комплекс',
+      },
     },
     map: {
       title: 'КАК НАС НАЙТИ',
@@ -205,7 +287,8 @@ export const translations = {
     },
     reviews: {
       title: 'ОТЗЫВЫ',
-      reviews: 'отзывов'
+      reviews: 'отзывов',
+      allOnGoogle: 'Все в Google'
     },
     works: {
       title: 'НАШИ РАБОТЫ',
@@ -213,7 +296,20 @@ export const translations = {
       instagramLink: 'Посмотреть профиль'
     },
     footer: {
-      copyright: '© 2025 True Men Barber'
+      copyright: '© 2025 True Men Barber',
+      tagline: 'Премиальный барбершоп в Кишинёве — стиль, точность и атмосфера.',
+      navigate: 'Навигация',
+      legal: 'Документы',
+      contact: 'Контакты',
+      privacy: 'Политика конфиденциальности',
+      cookies: 'Cookie',
+      booking: 'Где производится запись',
+      privacyText:
+        'True Men Barber обрабатывает данные, которые вы указываете добровольно (имя, телефон, предпочтения по записи), только для подтверждения и организации визитов.\n\nМы не продаём персональные данные. Онлайн-запись проходит через Alteg.io. По вопросам данных звоните 0690 19 141.',
+      cookiesText:
+        'Мы используем необходимые cookie, чтобы сохранить выбранный язык и согласие на cookie.\n\nОни нужны для корректной работы сайта и единого опыта. Рекламные cookie не используем. Cookie можно удалить в настройках браузера в любой момент.',
+      bookingText:
+        'Онлайн-запись выполняется на платформе Alteg.io (n1380884.alteg.io).\n\nТам вы выбираете услугу, барбера и время. Подтверждения и напоминания отправляет Alteg. Также можно записаться по телефону 0690 19 141.',
     },
     schedule: {
       monday: 'Понедельник',
@@ -226,11 +322,11 @@ export const translations = {
       closed: 'Закрыто'
     },
     services: [
-      { name: 'Стрижка', description: 'Стрижка', price: '400' },
-      { name: 'Борода', description: 'Борода', price: '250' },
-      { name: 'КОМПЛЕКС', description: 'Комплексная услуга', price: '550' },
-      { name: 'Камуфляж бороды', description: 'Камуфляж бороды', price: '200/250' },
-      { name: 'Стрижка для детей', description: 'Стрижка для детей', price: '400' }
+      { name: 'Стрижка', description: 'Классическая стрижка', price: '400', category: 'cut' },
+      { name: 'Борода', description: 'Моделирование и уход', price: '250', category: 'beard' },
+      { name: 'КОМПЛЕКС', description: 'Стрижка + борода', price: '550', category: 'complex' },
+      { name: 'Камуфляж', description: 'Камуфляж бороды', price: '200/250', category: 'beard' },
+      { name: 'Kids', description: 'Детская стрижка', price: '400', category: 'cut' }
     ]
   }
 }

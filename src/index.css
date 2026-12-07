@@ -2,23 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --brand: #6f3417;
+  --brand-soft: #8b4a2a;
+  --surface: #0a0a0a;
+  --surface-raised: #141414;
+  --surface-light: #f4f4f2;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
     width: 100%;
+    height: 100%;
   }
 
   body {
-    @apply bg-black text-white;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-      "Roboto", sans-serif;
+    background-color: #000;
+    color: #fff;
+    font-family: "Outfit", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     width: 100%;
+    height: 100%;
     position: relative;
-    padding-top: 0;
+  }
+
+  #root {
+    height: 100%;
   }
 
   nav {
@@ -33,10 +46,6 @@
     box-shadow: none !important;
   }
 
-  * {
-    @apply border-[#6F3417];
-  }
-
   img {
     user-select: none;
     -webkit-user-drag: none;
@@ -44,6 +53,182 @@
     -moz-user-drag: none;
     -o-user-drag: none;
     user-drag: none;
+  }
+}
+
+@layer components {
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--brand);
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+
+  .btn-pill:hover {
+    background-color: var(--brand-soft);
+  }
+
+  /* White shell + brown arrow circle */
+  .btn-book {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 9999px;
+    background: #fff;
+    padding: 0.4rem 0.4rem 0.4rem 1.35rem;
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(111, 52, 23, 0.35);
+  }
+
+  .btn-book-label {
+    padding-right: 0.25rem;
+  }
+
+  .btn-book-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: var(--brand);
+    color: #fff;
+    flex-shrink: 0;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .btn-book:hover .btn-book-arrow {
+    background: var(--brand-soft);
+    transform: scale(1.06);
+  }
+
+  .soft-panel {
+    border-radius: 2rem;
+    background: #fff;
+    color: #000;
+  }
+
+  .soft-panel-dark {
+    border-radius: 2rem;
+    background: #141414;
+    color: #fff;
+  }
+
+  /* Soft snap — proximity only so footer is reachable */
+  .scroll-snap-y {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section-screen {
+    min-height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
+  @media (max-width: 1023px) {
+    .section-screen {
+      min-height: 100svh;
+      max-height: 100svh;
+      height: 100svh;
+      overflow: hidden;
+      padding-top: 0;
+      padding-bottom: 0;
+      box-sizing: border-box;
+    }
+
+    header.section-screen {
+      padding-top: 0;
+    }
+  }
+
+  footer {
+    scroll-snap-align: end;
+    scroll-snap-stop: normal;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+  }
+
+  .chip-active {
+    border-color: transparent;
+    background-color: #000;
+    color: #fff;
+  }
+
+  .section-label {
+    margin-bottom: 0.75rem;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--brand);
+  }
+
+  .display-title {
+    font-family: "Syne", sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 640px) {
+    .display-title {
+      font-size: 3.75rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .display-title {
+      font-size: 4.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .display-title {
+      font-size: 5.5rem;
+    }
+  }
+
+  .font-display {
+    font-family: "Syne", sans-serif;
   }
 }
 
@@ -58,17 +243,6 @@
     opacity: 0;
   }
 
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  }
-
-  .animate-on-scroll.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   .animation-delay-200 {
     animation-delay: 200ms;
   }
@@ -77,52 +251,8 @@
     animation-delay: 400ms;
   }
 
-  .corner-border-top-left {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 24px;
-    height: 24px;
-    border-top: 2px solid #6f3417;
-    border-left: 2px solid #6f3417;
-    border-top-left-radius: 1rem;
-    pointer-events: none;
-  }
-
-  .corner-border-top-right {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 24px;
-    height: 24px;
-    border-top: 2px solid #6f3417;
-    border-right: 2px solid #6f3417;
-    border-top-right-radius: 1rem;
-    pointer-events: none;
-  }
-
-  .corner-border-bottom-left {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 24px;
-    height: 24px;
-    border-bottom: 2px solid #6f3417;
-    border-left: 2px solid #6f3417;
-    border-bottom-left-radius: 1rem;
-    pointer-events: none;
-  }
-
-  .corner-border-bottom-right {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 24px;
-    height: 24px;
-    border-bottom: 2px solid #6f3417;
-    border-right: 2px solid #6f3417;
-    border-bottom-right-radius: 1rem;
-    pointer-events: none;
+  .animation-delay-600 {
+    animation-delay: 600ms;
   }
 
   @keyframes fadeIn {
@@ -160,9 +290,5 @@
   .coin-spin {
     animation: coinSpin 0.8s ease-in-out;
     transform-style: preserve-3d;
-  }
-
-  .hover\:scale-102:hover {
-    transform: scale(1.02);
   }
 }

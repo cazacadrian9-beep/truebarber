@@ -1,55 +1,68 @@
-import { useState, useEffect } from 'react'
-import { useLanguage } from '../contexts/LanguageContext'
+import { useState, useEffect } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function CookieBanner() {
-  const [show, setShow] = useState(false)
-  const { language } = useLanguage()
+  const [show, setShow] = useState(false);
+  const { language } = useLanguage();
 
   useEffect(() => {
-    const accepted = localStorage.getItem('cookiesAccepted')
+    const accepted = localStorage.getItem("cookiesAccepted");
     if (!accepted) {
-      setTimeout(() => setShow(true), 1000)
+      setTimeout(() => setShow(true), 1000);
     }
-  }, [])
+  }, []);
 
-  const acceptCookies = () => {
-    localStorage.setItem('cookiesAccepted', 'true')
-    setShow(false)
-  }
-
-  if (!show) return null
+  if (!show) return null;
 
   const texts = {
     ro: {
-      message: 'Acest site folosește cookie-uri pentru a îmbunătăți experiența ta.',
-      accept: 'Accept'
+      message:
+        "Folosim cookie-uri esențiale pentru limbă și consimțământ. Nu folosim cookie-uri publicitare.",
+      accept: "Accept",
+      more: "Detalii",
     },
     en: {
-      message: 'This site uses cookies to improve your experience.',
-      accept: 'Accept'
+      message:
+        "We use essential cookies for language and consent. No advertising cookies.",
+      accept: "Accept",
+      more: "Details",
     },
     ru: {
-      message: 'Этот сайт использует cookie-файлы для улучшения вашего опыта.',
-      accept: 'Принять'
-    }
-  }
+      message:
+        "Используем необходимые cookie для языка и согласия. Рекламные cookie не используем.",
+      accept: "Принять",
+      more: "Подробнее",
+    },
+  };
 
-  const text = texts[language]
+  const text = texts[language];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 bg-black border-t-2 border-[#6F3417] rounded-t-2xl">
-      <div className="container mx-auto max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
-        <p className="text-white text-base sm:text-lg md:text-xl text-center sm:text-left flex-1">
-          {text.message}
-        </p>
-        <button
-          onClick={acceptCookies}
-          className="bg-[#6F3417] text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl hover:bg-[#8B4A2A] transition-colors font-medium text-base sm:text-lg w-full sm:w-auto"
-        >
-          {text.accept}
-        </button>
+    <div className="fixed bottom-4 left-4 right-4 z-[125] sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md">
+      <div className="flex flex-col gap-3 rounded-3xl bg-surface-raised/95 p-4 shadow-dock backdrop-blur-xl ring-1 ring-white/10 sm:p-5">
+        <p className="text-sm leading-relaxed text-white/70">{text.message}</p>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => {
+              localStorage.setItem("cookiesAccepted", "true");
+              setShow(false);
+            }}
+            className="btn-pill flex-1 py-2.5 text-xs"
+          >
+            {text.accept}
+          </button>
+          <a
+            href="#footer-legal"
+            onClick={() => {
+              localStorage.setItem("cookiesAccepted", "true");
+              setShow(false);
+            }}
+            className="rounded-full px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-white/45 transition-colors hover:text-white"
+          >
+            {text.more}
+          </a>
+        </div>
       </div>
     </div>
-  )
+  );
 }
-
